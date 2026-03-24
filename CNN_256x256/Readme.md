@@ -1,4 +1,4 @@
-# Image Recognition System for 128x128 Images
+# Image Recognition System for 256x256 Images
 
 ## Project Overview
 This repository contains a complete Convolutional Neural Network (CNN) based image recognition system designed to detect and count occurrences of an 8x8 pattern within a 256x256 pixel image.
