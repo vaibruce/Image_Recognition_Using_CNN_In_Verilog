@@ -48,6 +48,15 @@ The threshold depends on image size. For the same pattern, a 256x256 image needs
 | `Test Files_128/`, `Test Files_256/` | Test inputs |
 | `Outputs/` | Simulation outputs |
 
+## Why it matters
+
+Much of today's AI runs on specialised hardware built to do convolutions and matrix arithmetic quickly and with less energy. This project is a small, readable example of that idea.
+
+- **Learning:** students can follow how convolution and pooling work as circuits, not just as library calls.
+- **Edge computing:** the same building blocks matter for devices that process images locally, where power and memory are limited.
+- **Experimentation:** it is a starting point for trying other filters, bit widths and pipeline designs.
+
+
 ## Contributing
 
 Bug reports and pull requests are welcome. Useful areas: self-checking testbenches, a parameterized image size and support for open-source simulators.
