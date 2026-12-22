@@ -1,51 +1,53 @@
-# Image Recognition Model using Convolutional Neural Networks (CNN) 
+# Hardware Pattern Detection in Verilog
 
-## Project Overview 
-This repository contains the implementation of an **image recognition model** using a Convolutional Neural Network (CNN). The primary goal of this project is to detect the number of times a specific test pattern appears in given input images of varying sizes. 
+**Find and count a pattern in an image using convolution, max pooling and thresholding, written in Verilog.**
 
-### Key Features 
-- **Pattern Detection:** Efficiently detects and counts occurrences of a pattern in input images
-- **Multi-Size Support:** Implemented for both 128x128 and 256x256 image sizes
-- **Low Bit-Depth Handling:** Optimized for 4-bit image representations
-- **CNN Architecture:** Incorporates convolutional layers, max pooling, and thresholding for accurate detection
-- **Performance Optimizations:** 
-  - Pipelined convolution stages for faster processing
-  - Direct comparison for thresholding to avoid sorting overhead
+This project shows how the basic operations behind convolutional neural networks can be built as hardware. It takes a 4-bit image and a test pattern, then counts how many times the pattern appears. There are versions for 128x128 and 256x256 images.
 
-## Implementation Details 
+> The filters are fixed, not learned. This is a CNN-style detection pipeline, not a trained neural network.
 
-### Methodology 
-The system is implemented in multiple stages: 
-1. **Convolution with Laplacian Filter:** 
-   - Input image and test pattern are convolved with a Laplacian filter to extract feature maps
-   - Pipelined hardware implementation ensures efficient processing
-2. **Image-Pattern Convolution:** 
-   - Feature maps of the input image and test pattern are further convolved
-3. **Max Pooling Layer:** 
-   - Reduces the spatial dimensions of the output feature map by a factor of 2
-4. **Thresholding and Counting:** 
-   - Detects the pattern by comparing the convolution result with a predefined threshold
+## Highlights
 
-### Image Size and Thresholding Considerations
-- **Image Sizes Supported:** 
-  - 128x128 pixels
-  - 256x256 pixels
-- **Bit Depth:** 4-bit image representation
-- **Threshold Variation:** 
-  - The threshold value increases with image size
-  - For the same pattern, a 256x256 image requires a higher threshold compared to a 128x128 image
-  - This adjustment accounts for the increased complexity and potential match variations in larger images
+- **Verilog implementation** of convolution and max pooling stages
+- **Two image sizes:** 128x128 and 256x256
+- **4-bit pixels** to keep data widths small
+- **Pipelined convolution** stages
+- **Sort-free thresholding** using direct comparison
 
-### Results 
-- Input and test patterns are stored in `.data` files (e.g., `image.data` and `pattern.data`)
-- Outputs include the count of detected patterns and visual highlights of detection locations
+## Pipeline
 
-## Repository Structure 
-- **`Convolution Stage 1/`**: Implementation of the first stage (Laplacian filter convolution)
-- **`Convolution Stage 2/`**: Implementation of the second stage (image-pattern convolution)
-- **`MaxPooling/`**: Implementation of the max pooling layer
-- **`Test Files/`**: Contains example input images (128x128 and 256x256) and test pattern files in `.data` format
-- **`Outputs/`**: Outputs from simulations demonstrating pattern detection and counting
+```mermaid
+flowchart LR
+    A[Input image] --> C[Laplacian filter]
+    B[Test pattern] --> D[Laplacian filter]
+    C --> E[Image and pattern convolution]
+    D --> E
+    E --> F[2x2 max pooling]
+    F --> G[Threshold and count]
+```
 
+1. **Feature extraction:** a Laplacian filter highlights edges in both the image and the pattern.
+2. **Matching:** the two feature maps are convolved. Strong responses suggest a match.
+3. **Pooling:** max pooling halves each spatial dimension.
+4. **Detection:** responses are compared with a threshold and counted.
 
+## Choosing the threshold
 
+The threshold depends on image size. For the same pattern, a 256x256 image needs a higher threshold than a 128x128 image.
+
+## Repository layout
+
+| Folder | Contents |
+| --- | --- |
+| `CNN_128x128/` | Design for 128x128 images |
+| `CNN_256x256/` | Design for 256x256 images |
+| `Convolution Stage 1/` | Laplacian filter convolution |
+| `Convolution Stage 2/` | Image and pattern convolution |
+| `Max Pooling Layer/` | Max pooling |
+| `Image_to_Binary_MATLAB/` | Image conversion in MATLAB |
+| `Test Files_128/`, `Test Files_256/` | Test inputs |
+| `Outputs/` | Simulation outputs |
+
+## Contributing
+
+Bug reports and pull requests are welcome. Useful areas: self-checking testbenches, a parameterized image size and support for open-source simulators.
